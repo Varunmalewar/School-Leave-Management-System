@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Reports · School Leave Manager{% endblock %}
+{% block content %}
+<h1>Excel Reports</h1>
+<p class="muted">Download monthly or yearly leave records as Excel workbooks.</p>
+
+<section class="panel">
+  <h2>Monthly report</h2>
+  <form id="monthly-report-form" class="form form--inline" data-report="monthly">
+    <label class="field">
+      <span class="field__label">Month</span>
+      <select class="field__input" name="month" required>
+        {% for month in range(1, 13) %}
+        <option value="{{ month }}">{{ month | month_name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field">
+      <span class="field__label">Year</span>
+      <input class="field__input" type="number" name="year" min="2000" max="2100" value="{{ current_year }}" required>
+    </label>
+    <button type="submit" class="button button--primary">Download</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Yearly report</h2>
+  <form id="yearly-report-form" class="form form--inline" data-report="yearly">
+    <label class="field">
+      <span class="field__label">Year</span>
+      <input class="field__input" type="number" name="year" min="2000" max="2100" value="{{ current_year }}" required>
+    </label>
+    <button type="submit" class="button button--primary">Download</button>
+  </form>
+</section>
+{% endblock %}

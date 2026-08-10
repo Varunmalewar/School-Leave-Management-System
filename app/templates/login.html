@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Sign in · School Leave Manager{% endblock %}
+{% block content %}
+<div class="auth">
+  <h1 class="auth__title">School Leave Manager</h1>
+  <p class="auth__subtitle">Administrator sign in</p>
+  {% if error %}
+  <div class="alert alert--error" role="alert">{{ error }}</div>
+  {% endif %}
+  <form method="post" action="/admin/login" class="form form--auth">
+    <label class="field">
+      <span class="field__label">Username</span>
+      <input class="field__input" type="text" name="username" required autofocus autocomplete="username">
+    </label>
+    <label class="field">
+      <span class="field__label">Password</span>
+      <input class="field__input" type="password" name="password" required autocomplete="current-password">
+    </label>
+    <button type="submit" class="button button--primary button--block">Sign in</button>
+  </form>
+</div>
+{% endblock %}

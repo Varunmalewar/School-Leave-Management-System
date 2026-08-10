@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pagination %}
+{% block title %}Teachers · School Leave Manager{% endblock %}
+{% block content %}
+<h1>Teachers</h1>
+
+{% if error %}
+<div class="alert alert--error" role="alert">{{ error }}</div>
+{% endif %}
+
+<form method="get" action="/admin/teachers" class="form form--inline" role="search">
+  <input class="field__input" type="search" name="search" value="{{ search }}" placeholder="Search by name or phone">
+  <button type="submit" class="button">Search</button>
+  {% if search %}<a class="button button--ghost" href="/admin/teachers">Clear</a>{% endif %}
+</form>
+
+<h2>Add teacher</h2>
+<form method="post" action="/admin/teachers" class="form form--grid">
+  <label class="field">
+    <span class="field__label">Name</span>
+    <input class="field__input" type="text" name="name" value="{{ form.get('name', '') }}" required>
+  </label>
+  <label class="field">
+    <span class="field__label">Phone number</span>
+    <input class="field__input" type="text" name="phone_number" value="{{ form.get('phone_number', '') }}" required placeholder="+919876543210">
+  </label>
+  <label class="field">
+    <span class="field__label">Department</span>
+    <input class="field__input" type="text" name="department" value="{{ form.get('department', '') }}">
+  </label>
+  <button type="submit" class="button button--primary">Add teacher</button>
+</form>
+
+<h2>All teachers <span class="muted">({{ total }})</span></h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Phone</th>
+      <th>Department</th>
+      <th>Status</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for teacher in teachers %}
+    <tr>
+      <td>{{ teacher.name }}</td>
+      <td>{{ teacher.phone_number }}</td>
+      <td>{{ teacher.department or "—" }}</td>
+      <td>
+        {% if teacher.active %}
+        <span class="badge badge--ok">Active</span>
+        {% else %}
+        <span class="badge badge--muted">Inactive</span>
+        {% endif %}
+      </td>
+      <td class="table__actions">
+        <a class="button button--small" href="/admin/teachers/{{ teacher.id }}/edit">Edit</a>
+        {% if teacher.active %}
+        <form method="post" action="/admin/teachers/{{ teacher.id }}/deactivate" class="inline-form" data-confirm="Deactivate {{ teacher.name }}? Their leave history is kept.">
+          <button type="submit" class="button button--small button--danger">Deactivate</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="empty">No teachers found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{{ pagination(offset, limit, total, '?search=' ~ (search | urlencode)) }}
+{% endblock %}

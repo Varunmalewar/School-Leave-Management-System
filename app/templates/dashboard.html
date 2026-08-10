@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · School Leave Manager{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<p class="muted">Welcome back, {{ admin.username }}.</p>
+
+<div class="cards">
+  <a class="card" href="/admin/teachers">
+    <span class="card__count">{{ teacher_count }}</span>
+    <span class="card__label">Teachers</span>
+  </a>
+  <a class="card" href="/admin/holidays">
+    <span class="card__count">{{ holiday_count }}</span>
+    <span class="card__label">Holidays</span>
+  </a>
+  <a class="card" href="/admin/leave-records">
+    <span class="card__count">{{ leave_count }}</span>
+    <span class="card__label">Leave Records</span>
+  </a>
+</div>
+
+<h2>Quick actions</h2>
+<ul class="links">
+  <li><a href="/admin/teachers">Manage teachers</a></li>
+  <li><a href="/admin/holidays">Configure holidays</a></li>
+  <li><a href="/admin/leave-records">Review leave records</a></li>
+  <li><a href="/admin/reports">Download Excel reports</a></li>
+</ul>
+{% endblock %}

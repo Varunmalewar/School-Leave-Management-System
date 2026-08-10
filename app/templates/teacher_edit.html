@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Edit teacher · School Leave Manager{% endblock %}
+{% block content %}
+<h1>Edit teacher</h1>
+
+{% if error %}
+<div class="alert alert--error" role="alert">{{ error }}</div>
+{% endif %}
+
+<form method="post" action="/admin/teachers/{{ teacher.id }}" class="form form--grid">
+  <label class="field">
+    <span class="field__label">Name</span>
+    <input class="field__input" type="text" name="name" value="{{ teacher.name }}" required>
+  </label>
+  <label class="field">
+    <span class="field__label">Phone number</span>
+    <input class="field__input" type="text" name="phone_number" value="{{ teacher.phone_number }}" required>
+  </label>
+  <label class="field">
+    <span class="field__label">Department</span>
+    <input class="field__input" type="text" name="department" value="{{ teacher.department or '' }}">
+  </label>
+  <label class="check">
+    <input type="checkbox" name="active" {% if teacher.active %}checked{% endif %}>
+    <span>Active (can submit leave reports)</span>
+  </label>
+  <div class="form__actions">
+    <button type="submit" class="button button--primary">Save changes</button>
+    <a class="button button--ghost" href="/admin/teachers">Cancel</a>
+  </div>
+</form>
+{% endblock %}

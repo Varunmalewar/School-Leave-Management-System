@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pagination %}
+{% block title %}Leave Records · School Leave Manager{% endblock %}
+{% block content %}
+<h1>Leave Records</h1>
+
+{% if error %}
+<div class="alert alert--error" role="alert">{{ error }}</div>
+{% endif %}
+
+<form method="get" action="/admin/leave-records" class="form form--grid">
+  <label class="field">
+    <span class="field__label">Teacher</span>
+    <select class="field__input" name="teacher_id">
+      <option value="">All teachers</option>
+      {% for teacher in teachers %}
+      <option value="{{ teacher.id }}" {% if teacher.id == selected_teacher_id %}selected{% endif %}>{{ teacher.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="field">
+    <span class="field__label">Leave type</span>
+    <select class="field__input" name="event_type">
+      <option value="">All types</option>
+      {% for leave_type in leave_types %}
+      <option value="{{ leave_type.value }}" {% if leave_type.value == selected_type %}selected{% endif %}>{{ leave_type.value | replace('_', ' ') | title }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="field">
+    <span class="field__label">From</span>
+    <input class="field__input" type="date" name="start_date" value="{{ start_date }}">
+  </label>
+  <label class="field">
+    <span class="field__label">To</span>
+    <input class="field__input" type="date" name="end_date" value="{{ end_date }}">
+  </label>
+  <div class="form__actions">
+    <button type="submit" class="button button--primary">Apply filters</button>
+    <a class="button button--ghost" href="/admin/leave-records">Reset</a>
+  </div>
+</form>
+
+<h2>Records <span class="muted">({{ total }})</span></h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Teacher</th>
+      <th>Type</th>
+      <th>Arrival</th>
+      <th>Reason</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for record in records %}
+    <tr>
+      <td>{{ record.leave_date.strftime('%d %b %Y') }}</td>
+      <td>{{ record.teacher.name }}</td>
+      <td><span class="badge">{{ record.event_type.value | replace('_', ' ') | title }}</span></td>
+      <td>{{ record.arrival_time.strftime('%H:%M') if record.arrival_time else "—" }}</td>
+      <td>{{ record.reason or "—" }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="empty">No leave records match your filters.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{{ pagination(
+    offset,
+    limit,
+    total,
+    '?teacher_id=' ~ (selected_teacher_id or '')
+    ~ '&event_type=' ~ (selected_type | urlencode)
+    ~ '&start_date=' ~ start_date
+    ~ '&end_date=' ~ end_date
+) }}
+{% endblock %}
