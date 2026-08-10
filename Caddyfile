@@ -1,0 +1,7 @@
+# Caddy reverse proxy with automatic HTTPS (Let's Encrypt) for the school
+# leave management system. $DOMAIN must resolve to this server's public IP.
+# Free domain option: a DuckDNS subdomain (https://www.duckdns.org).
+{$DOMAIN} {
+	encode gzip
+	reverse_proxy api:8000
+}
